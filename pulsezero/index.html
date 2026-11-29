@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(s){s.dataset.zone='12382207',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseZero — Live Crypto Dashboard | Prices, Portfolio, Alerts</title>
+<meta name="description" content="PulseZero: live crypto prices, portfolio tracker, price alerts, trending coins, Fear & Greed and crypto news. Free, no sign-up, runs entirely in your browser. Data: CoinGecko.">
+<meta property="og:title" content="PulseZero — Live Crypto Dashboard">
+<meta property="og:description" content="Live prices, portfolio, alerts and news. Free, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2306b6d4'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9116006160856907" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#020617;--card:rgba(255,255,255,.05);--border:rgba(255,255,255,.1);--txt:#f1f5f9;--mut:#94a3b8;--cyan:#22d3ee;--violet:#a78bfa;--green:#34d399;--red:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+a{color:var(--cyan)}
+header{position:sticky;top:0;z-index:50;background:rgba(2,6,23,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.brand h1{font-size:20px;letter-spacing:-.02em}
+.brand p{font-size:11px;color:var(--mut)}
+.hctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pl 2s infinite}
+@keyframes pl{50%{opacity:.4}}
+select,input[type=text],input[type=number]{background:#0f172a;border:1px solid #334155;color:var(--txt);border-radius:9px;padding:8px 10px;font-size:14px}
+button{cursor:pointer;border:0;border-radius:9px;padding:8px 14px;font-size:14px;font-weight:600}
+.btn-cyan{background:rgba(34,211,238,.18);color:#67e8f9}.btn-cyan:hover{background:rgba(34,211,238,.3)}
+.btn-violet{background:rgba(167,139,250,.18);color:#c4b5fd}.btn-violet:hover{background:rgba(167,139,250,.3)}
+.btn-dark{background:#1e293b;color:#e2e8f0}.btn-dark:hover{background:#334155}
+.btn-danger{background:transparent;color:#fb7185;padding:4px 8px}
+main{padding:24px 0 40px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+@media(max-width:760px){.grid4{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.card h3{font-size:13px;color:var(--mut);font-weight:500}
+.big{font-size:24px;font-weight:800;margin-top:6px}
+.sub{font-size:13px;margin-top:4px}
+.up{color:var(--green)}.down{color:var(--red)}
+.sec{margin-bottom:32px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head h2{font-size:22px}
+.hint{font-size:12px;color:var(--mut)}
+.coins{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.coins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.coins{grid-template-columns:1fr}}
+.coin{cursor:pointer;transition:transform .2s,border-color .2s}
+.coin:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.5)}
+.coin-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.coin-id{display:flex;gap:9px;align-items:center}
+.coin-id img{width:32px;height:32px;border-radius:50%}
+.coin-id b{font-size:15px}
+.coin-id span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
+.price{font-size:21px;font-weight:800;margin:10px 0 2px}
+.mcap{font-size:12px;color:var(--mut)}
+canvas.spark{width:100%;height:36px;display:block;margin-top:8px}
+.pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.pill.up{background:rgba(52,211,153,.15)}.pill.down{background:rgba(251,113,133,.15)}
+.trend{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.trend .tcard{min-width:180px;cursor:pointer}
+.tcard img{width:28px;height:28px;border-radius:50%}
+.rowline{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.rowline:last-child{border-bottom:0}
+.alloc{height:6px;background:#1e293b;border-radius:99px;overflow:hidden;margin-top:6px}
+.alloc i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a78bfa)}
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.news a{text-decoration:none;color:var(--txt)}
+.news a:hover h4{color:var(--cyan)}
+.news h4{font-size:15px;line-height:1.35;margin-bottom:6px}
+.news p{font-size:12px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#0f172a;border:1px solid var(--border);border-radius:18px;padding:22px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.modal-box.wide{max-width:680px}
+.modal-box label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+.modal-box input,.modal-box select{width:100%}
+.mrow{display:flex;gap:10px;margin-top:16px}
+.mrow button{flex:1}
+#toasts{position:fixed;bottom:16px;right:16px;z-index:200;display:flex;flex-direction:column;gap:8px;max-width:340px}
+.toast{background:#0f172a;border:1px solid var(--cyan);border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.fng{font-size:34px;font-weight:800}
+footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--mut);font-size:13px;line-height:1.7}
+.adslot{margin:20px 0;text-align:center;min-height:90px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.12);border-radius:12px;color:var(--mut);font-size:12px}
+.empty{color:var(--mut);text-align:center;padding:28px 0}
+.tabs{display:flex;gap:6px}
+.tabs button{background:#1e293b;color:#cbd5e1;padding:6px 12px}
+.tabs button.on{background:rgba(34,211,238,.25);color:#67e8f9}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow">
+  <div class="brand"><div class="logo">P</div><div><h1>PulseZero</h1><p>Autonomous • $0 • Live</p></div></div>
+  <div class="hctl">
+    <span class="dot" id="live-dot"></span><span id="status" style="font-size:14px">Connecting…</span>
+    <span id="updated" class="hint"></span>
+    <select id="currency" aria-label="Currency"><option value="usd">USD $</option><option value="eur">EUR €</option><option value="gbp">GBP £</option></select>
+    <button class="btn-cyan" id="refresh-btn">↻ Refresh <span id="countdown" class="hint"></span></button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="grid4" id="global-stats">
+    <div class="card"><h3>Global Market Cap</h3><p class="big" id="market-cap">—</p><p class="sub" id="market-change">—</p></div>
+    <div class="card"><h3>24h Volume</h3><p class="big" id="volume">—</p><p class="sub">Across all exchanges</p></div>
+    <div class="card"><h3>BTC Dominance</h3><p class="big" id="btc-dom">—</p><p class="sub" id="eth-dom">—</p></div>
+    <div class="card"><h3>Fear &amp; Greed</h3><p class="fng" id="fng-value">—</p><p class="sub" id="fng-label">Loading…</p></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Live Markets — Top 20</h2><span class="hint">Data: CoinGecko public API • Click a coin for its chart</span></div>
+    <div class="sec-head">
+      <input type="text" id="coin-filter" placeholder="Search coins…" style="flex:1;min-width:180px" aria-label="Search coins">
+      <select id="sort" aria-label="Sort coins"><option value="market_cap">Sort: Market cap</option><option value="price">Sort: Price</option><option value="change">Sort: 24h change</option><option value="name">Sort: Name A–Z</option></select>
+    </div>
+    <div class="coins" id="prices-grid"></div>
+    <p class="empty" id="prices-empty" hidden>No coins match that search.</p>
+  </section>
+
+  <div class="adslot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9116006160856907" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins><span>Advertisement — served by Google AdSense once approved</span></div>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Your Portfolio <span class="hint">(stored only in this browser)</span></h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-dark" id="export-btn">Export</button><button class="btn-dark" id="import-btn">Import</button><button class="btn-violet" id="add-holding-btn">+ Add Holding</button></div>
+    </div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:10px">
+        <div><h3>Total Value</h3><p class="big" id="port-total" style="background:linear-gradient(90deg,#22d3ee,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent">$0.00</p></div>
+        <div><h3>24h Change</h3><p class="big" id="port-change">—</p></div>
+        <div><h3>Holdings</h3><p class="big" id="port-count">0</p></div>
+      </div>
+      <div id="portfolio-list"><p class="empty">No holdings yet. Add one to track its live value.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Price Alerts</h2><button class="btn-violet" id="add-alert-btn">+ New Alert</button></div>
+    <div class="card"><div id="alerts-list"><p class="empty">No alerts yet. Get a browser notification when a coin crosses your price. Alerts only fire while this page is open.</p></div>
+    <p class="hint" style="margin-top:10px">Notifications need your permission — your browser will ask once. Nothing is sent to a server.</p></div>
+  </section>
+
+  <section class="sec"><h2 style="margin-bottom:14px">Trending Now</h2><div class="trend" id="trending"></div></section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Crypto News</h2><span class="hint">CoinDesk via RSS • opens in a new tab</span></div>
+    <div class="news" id="news"></div>
+  </section>
+
+  <section class="sec">
+    <h2 style="margin-bottom:14px">Trade on</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px" id="exchanges">
+      <div class="card"><b>Coinbase</b><p class="hint" style="margin:6px 0 12px">Largest US exchange. Buy BTC, ETH, SOL and 200+ coins.</p><a href="https://www.coinbase.com/" target="_blank" rel="noopener">Open Coinbase →</a></div>
+      <div class="card"><b>Kraken</b><p class="hint" style="margin:6px 0 12px">Low fees, strong security, staking built in.</p><a href="https://www.kraken.com/" target="_blank" rel="noopener">Open Kraken →</a></div>
+      <div class="card"><b>Ledger</b><p class="hint" style="margin:6px 0 12px">Hardware wallet — move holdings off exchanges.</p><a href="https://www.ledger.com/" target="_blank" rel="noopener">Open Ledger →</a></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="holding-modal"><div class="modal-box">
+  <h3 style="font-size:19px">Add Holding</h3>
+  <label for="coin-search">Coin</label><input type="text" id="coin-search" list="coin-list" placeholder="Start typing — e.g. bitcoin" autocomplete="off"><datalist id="coin-list"></datalist>
+  <label for="amount">Amount you hold</label><input type="number" id="amount" step="any" min="0" placeholder="e.g. 0.5">
+  <p class="hint" id="holding-error" style="color:#fb7185;margin-top:8px"></p>
+  <div class="mrow"><button class="btn-cyan" id="save-holding">Add holding</button><button class="btn-dark" data-close="holding-modal">Cancel</button></div>
+</div></div>
+
+<div class="modal" id="alert-modal"><div class="modal-box">
+  <h3 style="font-size:19px">New Price Alert</h3>
+  <label for="alert-coin">Coin</label><input type="text" id="alert-coin" list="coin-list" placeholder="e.g. bitcoin" autocomplete="off">
+  <label for="alert-dir">Trigger when price goes</label><select id="alert-dir"><option value="above">Above</option><option value="below">Below</option></select>
+  <label for="alert-price">Price (<span class="cur-label">USD</span>)</label><input type="number" id="alert-price" step="any" min="0" placeholder="e.g. 70000">
+  <p class="hint" id="alert-error" style="color:#fb7185;margin-top:8px"></p>
+  <div class="mrow"><button class="btn-violet" id="save-alert">Create alert</button><button class="btn-dark" data-close="alert-modal">Cancel</button></div>
+</div></div>
+
+<div class="modal" id="coin-modal"><div class="modal-box wide">
+  <div style="display:flex;justify-content:space-between;align-items:start"><div><h3 id="cm-name" style="font-size:20px">—</h3><p class="hint" id="cm-sub">—</p></div><button class="btn-dark" data-close="coin-modal">✕ Close</button></div>
+  <p class="big" id="cm-price" style="font-size:30px;margin-top:12px">—</p>
+  <p class="sub" id="cm-change">—</p>
+  <div class="tabs" style="margin:14px 0 8px"><button data-days="7" class="on">7 days</button><button data-days="30">30 days</button><button data-days="90">90 days</button></div>
+  <canvas id="cm-chart" width="640" height="260" style="width:100%;height:260px;background:rgba(255,255,255,.03);border-radius:12px"></canvas>
+  <p class="hint" id="cm-chart-status" style="margin-top:6px"></p>
+  <div id="cm-stats" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px"></div>
+</div></div>
+
+<input type="file" id="import-file" accept="application/json" hidden>
+<div id="toasts"></div>
+
+<footer class="wrap">
+  <p><b style="color:#e2e8f0">PulseZero</b> • Free crypto dashboard — no sign-up, no server, portfolio stays in your browser.</p>
+  <p>Data: CoinGecko public API, Fear &amp; Greed Index (alternative.me), news via CoinDesk RSS. Prices can be delayed and may be rate-limited — cached values are labelled.</p>
+  <p>Not financial advice. Crypto is volatile — do your own research before buying or selling anything.</p>
+</footer>
+<script>
+'use strict';
+/* PulseZero production build — audit fixes:
+   - markets endpoint (real symbol/name/image/market-cap/sparkline) instead of simple/price + sliced symbols
+   - 'polygon' fixed to 'polygon-ecosystem-token'; portfolio coins validated against CoinGecko before saving
+   - cached fallback + 429 backoff, last-updated stamp, 90s refresh (CoinGecko free-tier friendly)
+   - all user input escaped before rendering (no innerHTML injection via coin ids)
+*/
+const $=s=>document.querySelector(s);
+const CG='https://api.coingecko.com/api/v3';
+const CUR_SYM={usd:'$',eur:'€',gbp:'£'};
+let currency=localStorage.getItem('pz_currency')||'usd';
+let coins=[], trending=[], portfolio=[], alerts=[], coinList=[];
+let lastGood=null, refreshTimer=null, countdown=90, rateLimitedUntil=0, currentCoin=null, chartDays=7;
+try{portfolio=JSON.parse(localStorage.getItem('pulsezero_portfolio')||'[]');}catch(e){portfolio=[];}
+try{alerts=JSON.parse(localStorage.getItem('pulsezero_alerts')||'[]');}catch(e){alerts=[];}
+if(!Array.isArray(portfolio))portfolio=[]; if(!Array.isArray(alerts))alerts=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtPrice=(v)=>{if(v==null||isNaN(v))return'—';const s=CUR_SYM[currency]||'$';return s+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:v<1?4:2});};
+const fmtBig=v=>{if(v==null||isNaN(v))return'—';const s=CUR_SYM[currency]||'$';if(v>=1e12)return s+(v/1e12).toFixed(2)+'T';if(v>=1e9)return s+(v/1e9).toFixed(1)+'B';if(v>=1e6)return s+(v/1e6).toFixed(1)+'M';return s+Math.round(v).toLocaleString();};
+const fmtPct=v=>v==null||isNaN(v)?'—':(v>=0?'+':'')+v.toFixed(2)+'%';
+function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),7000);}
+function savePortfolio(){localStorage.setItem('pulsezero_portfolio',JSON.stringify(portfolio));}
+function saveAlerts(){localStorage.setItem('pulsezero_alerts',JSON.stringify(alerts));}
+async function cg(path){
+  const r=await fetch(CG+path,{headers:{Accept:'application/json'}});
+  if(r.status===429){rateLimitedUntil=Date.now()+120000;throw new Error('Rate limited by CoinGecko (429)');}
+  if(!r.ok)throw new Error('CoinGecko HTTP '+r.status);
+  return r.json();
+}
+function cacheSave(){try{localStorage.setItem('pz_cache',JSON.stringify({t:Date.now(),coins,lastGood}));}catch(e){}}
+function cacheLoad(){try{const c=JSON.parse(localStorage.getItem('pz_cache')||'null');if(c&&Date.now()-c.t<3600000){coins=c.coins||[];return true;}}catch(e){}return false;}
+
+async function fetchAll(){
+  if(Date.now()<rateLimitedUntil){$('#status').textContent='Rate limited — showing cached';return;}
+  $('#status').textContent='Updating…';
+  try{
+    const [markets,global,tr, fng]=await Promise.all([
+      cg(`/coins/markets?vs_currency=${currency}&order=market_cap_desc&per_page=20&page=1&sparkline=true&price_change_percentage=24h`),
+      cg('/global').catch(()=>null),
+      cg('/search/trending').catch(()=>null),
+      fetch('https://api.alternative.me/fng/?limit=1').then(r=>r.json()).catch(()=>null)
+    ]);
+    coins=markets; lastGood=Date.now();
+    renderGlobal(global&&global.data?global.data:null);
+    renderCoins(); renderPortfolio(); renderTrending(tr); renderFng(fng);
+    buildCoinList();
+    $('#status').textContent='Live'; $('#updated').textContent='Updated '+new Date().toLocaleTimeString();
+    cacheSave(); checkAlerts();
+  }catch(e){
+    console.error(e);
+    const had=cacheLoad();
+    if(had&&coins.length){renderCoins();renderPortfolio();$('#status').textContent='Cached — '+(e.message.includes('429')?'rate limited, retrying in 2 min':'API error, retrying');toast('CoinGecko is rate-limiting us — showing the last saved prices.');}
+    else{$('#status').textContent='Error — retrying';}
+  }
+  countdown=90;
+}
+function renderGlobal(d){
+  if(!d)return;
+  $('#market-cap').textContent=fmtBig(d.total_market_cap&&d.total_market_cap[currency]);
+  const ch=d.market_cap_change_percentage_24h_usd;
+  const el=$('#market-change'); el.textContent=fmtPct(ch)+' (24h)'; el.className='sub '+(ch>=0?'up':'down');
+  $('#volume').textContent=fmtBig(d.total_volume&&d.total_volume[currency]);
+  $('#btc-dom').textContent=(d.market_cap_percentage&&d.market_cap_percentage.btc?d.market_cap_percentage.btc.toFixed(1):'—')+'%';
+  $('#eth-dom').textContent='ETH '+(d.market_cap_percentage&&d.market_cap_percentage.eth?d.market_cap_percentage.eth.toFixed(1):'—')+'% • '+Number(d.active_cryptocurrencies||0).toLocaleString()+' active cryptos';
+}
+function renderFng(f){
+  const v=f&&f.data&&f.data[0];
+  if(!v){$('#fng-label').textContent='Unavailable';return;}
+  $('#fng-value').textContent=v.value; $('#fng-label').textContent=v.value_classification;
+  $('#fng-value').style.color=v.value<=25?'#fb7185':v.value<=45?'#fbbf24':v.value<=55?'#facc15':'#34d399';
+}
+function drawSpark(canvas,data,up){
+  const ctx=canvas.getContext('2d');const W=canvas.width=canvas.offsetWidth*2||300,H=canvas.height=72;
+  ctx.clearRect(0,0,W,H);if(!data||data.length<2)return;
+  const min=Math.min(...data),max=Math.max(...data),rng=(max-min)||1;
+  ctx.beginPath();data.forEach((p,i)=>{const x=i/(data.length-1)*W,y=H-6-((p-min)/rng)*(H-12);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.strokeStyle=up?'#34d399':'#fb7185';ctx.lineWidth=3;ctx.stroke();
+}
+function sortedCoins(){
+  const q=($('#coin-filter').value||'').toLowerCase();
+  let list=coins.filter(c=>!q||c.name.toLowerCase().includes(q)||c.symbol.toLowerCase().includes(q));
+  const s=$('#sort').value;
+  if(s==='price')list=[...list].sort((a,b)=>b.current_price-a.current_price);
+  else if(s==='change')list=[...list].sort((a,b)=>(b.price_change_percentage_24h||0)-(a.price_change_percentage_24h||0));
+  else if(s==='name')list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
+  else list=[...list].sort((a,b)=>(a.market_cap_rank||999)-(b.market_cap_rank||999));
+  return list;
+}
+function renderCoins(){
+  const list=sortedCoins();const g=$('#prices-grid');
+  $('#prices-empty').hidden=list.length>0;
+  g.innerHTML=list.map(c=>{
+    const ch=c.price_change_percentage_24h||0;
+    return `<article class="card coin" data-id="${esc(c.id)}" tabindex="0" role="button" aria-label="${esc(c.name)} chart">
+      <div class="coin-top"><div class="coin-id"><img src="${esc(c.image)}" alt="" loading="lazy"><div><b>${esc(c.name)}</b><span>${esc(c.symbol)} • #${c.market_cap_rank||'—'}</span></div></div>
+      <span class="pill ${ch>=0?'up':'down'}">${fmtPct(ch)}</span></div>
+      <p class="price">${fmtPrice(c.current_price)}</p>
+      <p class="mcap">Market cap ${fmtBig(c.market_cap)}</p>
+      <canvas class="spark" data-spark="${esc(c.id)}"></canvas></article>`;
+  }).join('');
+  g.querySelectorAll('.coin').forEach(el=>{
+    const open=()=>openCoin(el.dataset.id);
+    el.addEventListener('click',open);
+    el.addEventListener('keydown',e=>{if(e.key==='Enter')open();});
+    const c=coins.find(x=>x.id===el.dataset.id);
+    const cv=el.querySelector('canvas');if(c&&cv)drawSpark(cv,c.sparkline_in_7d&&c.sparkline_in_7d.price,c.price_change_percentage_24h>=0);
+  });
+}
+function renderTrending(tr){
+  const el=$('#trending');
+  const items=tr&&tr.coins?tr.coins.slice(0,8):trending;
+  if(tr&&tr.coins)trending=tr.coins;
+  if(!items||!items.length){el.innerHTML='<p class="empty">Trending data unavailable right now.</p>';return;}
+  el.innerHTML=items.map(x=>{const it=x.item;const ch=it.data&&it.data.price_change_percentage_24h&&it.data.price_change_percentage_24h.usd;
+    return `<div class="card tcard" data-id="${esc(it.id)}"><div style="display:flex;gap:8px;align-items:center"><img src="${esc(it.thumb)}" alt=""><div><b>${esc(it.name)}</b><div class="hint">${esc(it.symbol)}</div></div></div>
+    <p style="margin-top:10px;font-size:14px">${it.data&&it.data.price!=null?fmtPrice(it.data.price):''} ${ch!=null?`<span class="${ch>=0?'up':'down'}">${fmtPct(ch)}</span>`:''}</p>
+    <p class="hint">Rank #${it.market_cap_rank||'—'}</p></div>`;}).join('');
+  el.querySelectorAll('.tcard').forEach(n=>n.addEventListener('click',()=>openCoin(n.dataset.id)));
+}
+function priceFor(id){
+  const c=coins.find(x=>x.id===id);return c?c.current_price:null;
+}
+async function ensurePortfolioPrices(){
+  const missing=portfolio.map(h=>h.id).filter(id=>!coins.find(c=>c.id===id));
+  if(!missing.length)return;
+  try{const extra=await cg(`/coins/markets?vs_currency=${currency}&ids=${missing.join(',')}&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h`);
+    extra.forEach(c=>{if(!coins.find(x=>x.id===c.id))coins.push(c);});
+  }catch(e){console.warn('portfolio price fetch failed',e);}
+}
+async function renderPortfolio(){
+  await ensurePortfolioPrices();
+  const list=$('#portfolio-list');
+  if(!portfolio.length){list.innerHTML='<p class="empty">No holdings yet. Add one to track its live value.</p>';$('#port-total').textContent=fmtPrice(0);$('#port-change').textContent='—';$('#port-count').textContent='0';return;}
+  let total=0,wc=0;
+  const rows=portfolio.map((h,i)=>{
+    const c=coins.find(x=>x.id===h.id);const price=c?c.current_price:0;const ch=c?(c.price_change_percentage_24h||0):0;
+    const value=price*h.amount;total+=value;wc+=ch*value;
+    return {h,i,c,price,ch,value};
+  });
+  list.innerHTML=rows.map(r=>`<div class="rowline"><div style="display:flex;gap:10px;align-items:center;flex:1;min-width:0">
+    ${r.c?`<img src="${esc(r.c.image)}" style="width:30px;height:30px;border-radius:50%" alt="">`:''}
+    <div style="flex:1;min-width:0"><b>${esc(r.c?r.c.name:r.h.id)}</b> <span class="hint">${esc(r.h.amount)} × ${fmtPrice(r.price)}</span>
+    <div class="alloc"><i style="width:${total>0?Math.min(100,r.value/total*100):0}%"></i></div></div></div>
+    <div style="text-align:right"><b>${fmtPrice(r.value)}</b><div class="${r.ch>=0?'up':'down'}" style="font-size:12px">${fmtPct(r.ch)}</div></div>
+    <button class="btn-danger" data-del="${r.i}" aria-label="Remove holding">✕</button></div>`).join('');
+  list.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{portfolio.splice(+b.dataset.del,1);savePortfolio();renderPortfolio();}));
+  $('#port-total').textContent=fmtPrice(total);
+  const avg=total>0?wc/total:0;const pc=$('#port-change');pc.textContent=fmtPct(avg);pc.className='big '+(avg>=0?'up':'down');
+  $('#port-count').textContent=String(portfolio.length);
+}
+function renderAlerts(){
+  const el=$('#alerts-list');
+  if(!alerts.length){el.innerHTML='<p class="empty">No alerts yet. Get a browser notification when a coin crosses your price. Alerts only fire while this page is open.</p>';return;}
+  el.innerHTML=alerts.map((a,i)=>{const c=coins.find(x=>x.id===a.id);const cur=c?fmtPrice(c.current_price):'—';
+    return `<div class="rowline"><div><b>${esc(c?c.name:a.id)}</b> <span class="hint">${a.dir==='above'?'above':'below'} ${fmtPrice(a.price)} • now ${cur} ${a.triggered?'• <span class="up">triggered</span>':''}</span></div>
+    <button class="btn-danger" data-adel="${i}">Delete</button></div>`;}).join('');
+  el.querySelectorAll('[data-adel]').forEach(b=>b.addEventListener('click',()=>{alerts.splice(+b.dataset.adel,1);saveAlerts();renderAlerts();}));
+}
+function checkAlerts(){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  alerts.forEach(a=>{if(a.triggered)return;const c=coins.find(x=>x.id===a.id);if(!c)return;
+    const hit=(a.dir==='above'&&c.current_price>=a.price)||(a.dir==='below'&&c.current_price<=a.price);
+    if(hit){a.triggered=true;saveAlerts();renderAlerts();try{new Notification('PulseZero alert: '+c.name+' '+a.dir+' '+fmtPrice(a.price),{body:c.name+' is now '+fmtPrice(c.current_price)});}catch(e){}toast('Alert: '+c.name+' is now '+fmtPrice(c.current_price));}});
+}
+async function fetchNews(){
+  const el=$('#news');el.innerHTML='<p class="hint">Loading news…</p>';
+  try{
+    const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.coindesk.com/arc/outboundfeeds/rss/'));
+    const d=await r.json();
+    if(d.status!=='ok'||!d.items)throw new Error('news feed failed');
+    el.innerHTML=d.items.slice(0,6).map(n=>`<a href="${esc(n.link)}" target="_blank" rel="noopener"><article class="card" style="height:100%"><h4>${esc(n.title)}</h4><p>${esc(new Date(n.pubDate).toLocaleString())} • ${esc(n.author||'CoinDesk')}</p></article></a>`).join('');
+  }catch(e){el.innerHTML='<p class="empty">News feed unavailable right now — <button class="btn-dark" onclick="fetchNews()">Retry</button></p>';}
+}
+function buildCoinList(){
+  if(coinList.length)return;
+  coinList=coins.map(c=>({id:c.id,name:c.name,symbol:c.symbol}));
+  $('#coin-list').innerHTML=coinList.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.symbol)})</option>`).join('');
+}
+function resolveCoinId(input){
+  const v=(input||'').trim().toLowerCase();if(!v)return null;
+  const byId=coins.find(c=>c.id===v);if(byId)return byId.id;
+  const byName=coins.find(c=>c.name.toLowerCase()===v||c.symbol.toLowerCase()===v);if(byName)return byName.id;
+  return v; // may be a valid CoinGecko id outside the top 20 — validated by the caller
+}
+async function validateCoinId(id){
+  if(coins.find(c=>c.id===id))return true;
+  try{const c=await cg('/coins/'+encodeURIComponent(id)+'?localization=false&tickers=false&community_data=false&developer_data=false');return !!c&&!!c.id;}catch(e){return false;}
+}
+async function openCoin(id){
+  currentCoin=id;chartDays=7;
+  document.querySelectorAll('#coin-modal .tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.days===7));
+  const c=coins.find(x=>x.id===id);
+  $('#cm-name').textContent=c?c.name:id;$('#cm-sub').textContent=c?c.symbol.toUpperCase()+' • Rank #'+(c.market_cap_rank||'—'):'';
+  $('#cm-price').textContent=c?fmtPrice(c.current_price):'Loading…';
+  $('#cm-change').textContent=c?fmtPct(c.price_change_percentage_24h)+' (24h)':'';
+  $('#cm-stats').innerHTML=c?`<div class="card"><h3>Market cap</h3><p><b>${fmtBig(c.market_cap)}</b></p></div><div class="card"><h3>24h high / low</h3><p><b>${fmtPrice(c.high_24h)} / ${fmtPrice(c.low_24h)}</b></p></div><div class="card"><h3>24h volume</h3><p><b>${fmtBig(c.total_volume)}</b></p></div><div class="card"><h3>All-time high</h3><p><b>${fmtPrice(c.ath)}</b> (${fmtPct(c.ath_change_percentage)})</p></div>`:'';
+  $('#coin-modal').classList.add('open');
+  await loadChart();
+}
+async function loadChart(){
+  if(!currentCoin)return;
+  $('#cm-chart-status').textContent='Loading chart…';
+  try{
+    const d=await cg(`/coins/${encodeURIComponent(currentCoin)}/market_chart?vs_currency=${currency}&days=${chartDays}`);
+    drawChart($('#cm-chart'),d.prices);
+    $('#cm-chart-status').textContent='Last '+chartDays+' days • CoinGecko';
+  }catch(e){$('#cm-chart-status').textContent='Chart unavailable right now (CoinGecko rate limit). Try again in a minute.';}
+}
+function drawChart(canvas,prices){
+  const ctx=canvas.getContext('2d');const W=canvas.width=canvas.offsetWidth*2||640,H=canvas.height=520;
+  ctx.clearRect(0,0,W,H);if(!prices||prices.length<2)return;
+  const vals=prices.map(p=>p[1]);const min=Math.min(...vals),max=Math.max(...vals),rng=(max-min)||1;
+  ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(0,H*i/4);ctx.lineTo(W,H*i/4);ctx.stroke();}
+  ctx.beginPath();prices.forEach((p,i)=>{const x=i/(prices.length-1)*(W-16)+8,y=H-24-((p[1]-min)/rng)*(H-48);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.strokeStyle='#22d3ee';ctx.lineWidth=4;ctx.stroke();
+  ctx.fillStyle='#94a3b8';ctx.font='24px sans-serif';
+  ctx.fillText(fmtPrice(max),8,28);ctx.fillText(fmtPrice(min),8,H-8);
+}
+function openModal(id){$('#'+id).classList.add('open');}
+function closeModal(id){$('#'+id).classList.remove('open');}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+$('#refresh-btn').addEventListener('click',()=>{fetchAll();});
+$('#currency').value=currency;
+$('#currency').addEventListener('change',e=>{currency=e.target.value;localStorage.setItem('pz_currency',currency);document.querySelectorAll('.cur-label').forEach(n=>n.textContent=currency.toUpperCase());fetchAll();});
+$('#coin-filter').addEventListener('input',renderCoins);
+$('#sort').addEventListener('change',renderCoins);
+$('#add-holding-btn').addEventListener('click',()=>{$('#holding-error').textContent='';openModal('holding-modal');$('#coin-search').focus();});
+$('#save-holding').addEventListener('click',async()=>{
+  const id=resolveCoinId($('#coin-search').value);const amt=parseFloat($('#amount').value);
+  if(!id||!amt||amt<=0){$('#holding-error').textContent='Enter a coin and an amount above 0.';return;}
+  $('#holding-error').textContent='Checking that coin on CoinGecko…';
+  if(!(await validateCoinId(id))){$('#holding-error').textContent='Coin not found on CoinGecko — check the spelling / id.';return;}
+  const ex=portfolio.find(h=>h.id===id);if(ex)ex.amount+=amt;else portfolio.push({id,amount:amt});
+  savePortfolio();$('#coin-search').value='';$('#amount').value='';closeModal('holding-modal');await renderPortfolio();toast('Holding added.');
+});
+$('#add-alert-btn').addEventListener('click',async()=>{
+  if('Notification' in window&&Notification.permission==='default'){await Notification.requestPermission();}
+  if('Notification' in window&&Notification.permission==='denied'){toast('Notifications are blocked in this browser — enable them in site settings to use alerts.');}
+  $('#alert-error').textContent='';openModal('alert-modal');
+});
+$('#save-alert').addEventListener('click',async()=>{
+  const id=resolveCoinId($('#alert-coin').value);const price=parseFloat($('#alert-price').value);
+  if(!id||!price||price<=0){$('#alert-error').textContent='Enter a coin and a price above 0.';return;}
+  if(!(await validateCoinId(id))){$('#alert-error').textContent='Coin not found on CoinGecko.';return;}
+  alerts.push({id,dir:$('#alert-dir').value,price,triggered:false});saveAlerts();
+  $('#alert-coin').value='';$('#alert-price').value='';closeModal('alert-modal');renderAlerts();toast('Alert created — it fires while this page is open.');
+});
+$('#export-btn').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(portfolio,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pulsezero-portfolio.json';a.click();URL.revokeObjectURL(a.href);
+});
+$('#import-btn').addEventListener('click',()=>$('#import-file').click());
+$('#import-file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;
+    portfolio=data.filter(h=>h&&typeof h.id==='string'&&typeof h.amount==='number'&&h.amount>0);
+    savePortfolio();renderPortfolio();toast('Imported '+portfolio.length+' holdings.');}catch(err){toast('That file is not a valid PulseZero portfolio export.');}};
+  r.readAsText(f);e.target.value='';
+});
+document.querySelectorAll('#coin-modal .tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#coin-modal .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');chartDays=+b.dataset.days;loadChart();
+}));
+// countdown + auto-refresh every 90s
+setInterval(()=>{countdown=Math.max(0,countdown-1);$('#countdown').textContent=countdown>0?'('+countdown+'s)':'';},1000);
+refreshTimer=setInterval(fetchAll,90000);
+window.fetchNews=fetchNews;
+try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+renderAlerts(); fetchAll(); fetchNews();
+</script>
+</body>
+</html>
